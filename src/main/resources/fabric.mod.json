@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "streamer_mode",
+  "version": "${version}",
+
+  "name": "Streamer Mode",
+  "description": "Toggle on streamer mode to change your settings while you're streaming",
+  "authors": [],
+  "contact": {},
+
+  "license": "All-Rights-Reserved",
+  "icon": "assets/icon.png",
+
+  "environment": "client",
+  "entrypoints": {
+    "fabric-datagen": ["xyz.joyania.streamer_mode.client.Streamer_modeDataGenerator"],
+    "client": ["xyz.joyania.streamer_mode.client.Streamer_modeClient"],
+    "main": ["xyz.joyania.streamer_mode.Streamer_mode"]
+  },
+
+  "mixins": [
+    "streamer_mode.mixins.json"
+    ,{
+      "config": "streamer_mode.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
